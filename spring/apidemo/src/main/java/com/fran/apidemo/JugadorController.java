@@ -14,7 +14,7 @@ public class JugadorController {
     public JugadorController() {
         this.jugadorService = new JugadorService();
         // Inicializar datos al crear el controlador
-        //this.jugadorService.inicializarDatos();
+        this.jugadorService.inicializarDatos();
         /*  Comentado para evitar reinicialización 
         en cada instancia del controlador, ya que la base de datos se inicializa 
         *una sola vez al inicio de la aplicación y ya contiene los datos necesarios.*/
