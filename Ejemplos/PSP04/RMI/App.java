@@ -10,7 +10,8 @@ public class App {
     public static void registrarCalculadora() {
 
         try {
-            Registry registro = LocateRegistry.createRegistry(5556);
+            Registry registro = LocateRegistry.createRegistry(5555);
+            //kill -9 $(lsof -t -i:5555) para matarlo
 
             Calculadora calculadora = new Calculadora();
 
