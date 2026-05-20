@@ -17,9 +17,7 @@ public class RegistradorCredenciales {
             String password = sc.nextLine();
 
             byte[] resumen = HASHManager.getDigest(password);
-            Files.write(
-                new File(identificador + ".credencial")
-                    .toPath(), resumen);
+            Files.write(new File(identificador + ".credencial").toPath(), resumen);
             mostrarResumenHexadecimal(resumen);
         } catch (Exception e) {
             e.printStackTrace();
@@ -30,8 +28,7 @@ public class RegistradorCredenciales {
     private static void mostrarResumenHexadecimal(
             byte[] resumen) {
         String resumenHexadecimal = 
-            String.format("%064x", 
-                new BigInteger(1, resumen));
+            String.format("%064x", new BigInteger(1, resumen));
         System.out.println(resumenHexadecimal);
     }
 }

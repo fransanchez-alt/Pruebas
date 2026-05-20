@@ -2,6 +2,48 @@
     "configurations": [
         {
             "type": "java",
+            "name": "RSAReceptorManager",
+            "request": "launch",
+            "mainClass": "RSAReceptorManager"
+        },
+        {
+            "type": "java",
+            "name": "RSAEmisorManager",
+            "request": "launch",
+            "mainClass": "RSAEmisorManager"
+        },
+        {
+            "type": "java",
+            "name": "ClavesManager",
+            "request": "launch",
+            "mainClass": "ClavesManager"
+        },
+        {
+            "type": "java",
+            "name": "DescifradorAESSimple",
+            "request": "launch",
+            "mainClass": "DescifradorAESSimple"
+        },
+        {
+            "type": "java",
+            "name": "CifradorAESSimple",
+            "request": "launch",
+            "mainClass": "CifradorAESSimple"
+        },
+        {
+            "type": "java",
+            "name": "ValidadorCredenciales",
+            "request": "launch",
+            "mainClass": "ValidadorCredenciales"
+        },
+        {
+            "type": "java",
+            "name": "RegistradorCredenciales",
+            "request": "launch",
+            "mainClass": "RegistradorCredenciales"
+        },
+        {
+            "type": "java",
             "name": "Spring Boot-ApidemoApplication<apidemo>",
             "request": "launch",
             "cwd": "${workspaceFolder}",

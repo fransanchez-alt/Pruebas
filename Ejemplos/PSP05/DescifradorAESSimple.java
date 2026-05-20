@@ -1,4 +1,4 @@
-// DescifradorAESSimple.java
+
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -6,23 +6,22 @@ import java.io.FileReader;
 import java.security.Key;
 
 public class DescifradorAESSimple {
+
     public static void main(String[] args) {
-        final int LONGITUD_BLOQUE = 16;
+        final int LONGITUD_BLOQUE = 16;//Expresado en bytes
         final String NOMBRE_FICHERO = "mensaje_cifrado.txt";
-        final String PASSWORD = "MellamoSpiderman";
+        final String PASSWORD = "MeLlamoSpiderman";
         try {
-            AESSimpleManager mgr = new AESSimpleManager();
-            Key clave = mgr.obtenerClave(
-                PASSWORD, LONGITUD_BLOQUE);
-            BufferedReader br = new BufferedReader(
-                new FileReader(NOMBRE_FICHERO));
+            File file = new File(NOMBRE_FICHERO);
+            Key clave = AESSimpleManager.obtenerClave(PASSWORD, LONGITUD_BLOQUE);
+            BufferedReader br = new BufferedReader(new FileReader(file));
             String textoCifrado = br.readLine();
+            String textoEnClaro = AESSimpleManager.descifrar(textoCifrado, clave);
             br.close();
-            String textoDescifrado = 
-                mgr.descifrar(textoCifrado, clave);
-            System.out.println(textoDescifrado);
+            System.out.println("El texto descifrado es:" + textoEnClaro);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
 }

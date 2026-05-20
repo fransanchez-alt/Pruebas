@@ -1,43 +1,33 @@
-// AESSimpleManager.java
 
-import java.security.Key;
+
+import java.util.Base64;
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
+import java.security.Key;
 
 public class AESSimpleManager {
-
-    public Key obtenerClave(String password, int longitud)
-            throws Exception {
-        byte[] key = new SecretKeySpec(
-            password.getBytes(), 0, longitud, "AES")
-                .getEncoded();
-        return new SecretKeySpec(key, "AES");
+    public static Key obtenerClave(String password, int longitud) {
+        // La longitud puede ser de 16, 24 ó 32 bytes.
+        Key clave = new SecretKeySpec(password.getBytes(), 0,
+        longitud, "AES");
+        return clave;
     }
 
-    public void cifrar(String textoEnClaro, Key clave)
-            throws Exception {
-        Cipher cipher = 
-            Cipher.getInstance("AES/ECB/PKCS5Padding");
-        cipher.init(Cipher.ENCRYPT_MODE, clave);
-        String textoCifrado = cipher
-            .doFinal(textoEnClaro.getBytes())
-            .toString();
-        java.io.PrintWriter pw = 
-            new java.io.PrintWriter(
-                new java.io.File("mensaje_cifrado.txt"));
-        pw.write(textoCifrado);
-        pw.close();
-        System.out.println("El mensaje se ha cifrado.");
+    public static String cifrar(String textoEnClaro, Key key) throws
+    Exception {
+        Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
+        cipher.init(Cipher.ENCRYPT_MODE, key);
+        byte[] cipherText = cipher.doFinal(textoEnClaro
+.getBytes());
+        return Base64.getEncoder().encodeToString(cipherText);
     }
 
-    public String descifrar(String textoCifrado, Key clave)
-            throws Exception {
-        Cipher cipher = 
-            Cipher.getInstance("AES/ECB/PKCS5Padding");
-        cipher.init(Cipher.DECRYPT_MODE, clave);
-        byte[] textoEnClaro = cipher.doFinal(
-            java.util.Base64.getDecoder()
-                .decode(textoCifrado));
-        return new String(textoEnClaro);
+    public static String descifrar(String textoCifrado, Key key)
+    throws Exception {
+        Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
+        cipher.init(Cipher.DECRYPT_MODE, key);
+        byte[] plainText = cipher.doFinal(Base64.getDecoder()
+.decode(textoCifrado));
+        return new String(plainText);
     }
 }
