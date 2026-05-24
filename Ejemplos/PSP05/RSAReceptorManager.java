@@ -24,12 +24,9 @@ public class RSAReceptorManager {
         File fichero = new File("datoscifrados.rsa");
         try {
             clavePublica = ClavesManager.getClavePublica();
-            byte[] mensajeCifrado = Files
-                .readAllBytes(fichero.toPath());
-            byte[] mensajeDescifrado =
-                descifrar(mensajeCifrado, clavePublica);
-            System.out.println(new String(mensajeDescifrado,
-                StandardCharsets.UTF_8));
+            byte[] mensajeCifrado = Files.readAllBytes(fichero.toPath());
+            byte[] mensajeDescifrado = descifrar(mensajeCifrado, clavePublica);
+            System.out.println(new String(mensajeDescifrado,StandardCharsets.UTF_8));
         } catch (Exception e) {
             e.printStackTrace();
         }
