@@ -9,17 +9,13 @@ public class HASHManager {
 
     public static byte[] getDigest(String mensaje)
             throws NoSuchAlgorithmException {
-        MessageDigest algoritmo = 
-            MessageDigest.getInstance(ALGORITMO);
+        MessageDigest algoritmo = MessageDigest.getInstance(ALGORITMO);
         algoritmo.reset();
         algoritmo.update(mensaje.getBytes());
         return algoritmo.digest();
     }
 
-    public static boolean compararResumenes(
-            byte[] resumen1, byte[] resumen2) {
-        MessageDigest algoritmo = 
-            MessageDigest.getInstance(ALGORITMO);
+    public static boolean compararResumenes(byte[] resumen1, byte[] resumen2) {
         return MessageDigest.isEqual(resumen1, resumen2);
     }
 }
